@@ -1,0 +1,80 @@
+body{
+    background-image:url("https://image.slidesdocs.com/responsive-images/docs/wallpaper-featuring-leaves-of-purple-plants-page-border-background-word-template_9c79e591e0__1131_1600.jpg");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    min-height:100vh;
+    margin:0;
+}
+
+/* Container */
+div{
+    background-color: transparent;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    width:90%;
+}
+
+/* Button Styling */
+button{
+    margin-top:5%;
+    width:50%;
+    padding:15px;
+
+    background-color: transparent;
+    border-radius:42px;
+    border-style:groove;
+    border-color: rgb(171, 101, 236);
+    transition:0.3s;
+}
+
+button:hover{
+    background-color: rgb(192, 163, 219);
+}
+
+/* Heading Styles */
+h1{
+    font-style: normal;
+    font-size:200px;
+    margin:0;
+    padding:12px;
+}
+
+h2{
+    font-style: italic;
+    font-size:100px;
+}
+
+/* Tablet */
+@media (max-width:768px){
+    h1{
+        font-size:120px;
+    }
+    h2{
+        font-size:60px;
+    }
+    button{
+        width:70%;
+    }
+}
+
+/* Mobile */
+@media (max-width:480px){
+    h1{
+        font-size:70px;
+    }
+    h2{
+        font-size:35px;
+    }
+    button{
+        width:90%;
+        padding:12px;
+    }
+}

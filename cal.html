@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Responsive Calendar</title>
+
+<style>
+
+*{
+    box-sizing:border-box;
+}
+
+body{
+    font-family: Arial, sans-serif;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    min-height:100vh;
+    background:#e7b6e3;
+    margin:0;
+}
+
+.calendar{
+    background:white;
+    padding:30px;
+    border-radius:15px;
+    box-shadow:0 10px 25px rgba(0,0,0,0.2);
+    width:90%;
+    max-width:900px;
+}
+
+h2{
+    text-align:center;
+    margin-bottom:20px;
+}
+
+.controls{
+    display:flex;
+    justify-content:center;
+    gap:20px;
+    margin-bottom:20px;
+}
+
+select{
+    padding:8px;
+    font-size:16px;
+}
+
+table{
+    width:100%;
+    border-collapse:collapse;
+}
+
+th{
+    padding:15px;
+    font-size:18px;
+    color:#444;
+}
+
+td{
+    padding:25px;
+    text-align:center;
+    font-size:18px;
+    cursor:pointer;
+}
+
+td:hover{
+    background:#e8f0fe;
+    border-radius:8px;
+}
+
+.today{
+    background:#c88eda;
+    color:white;
+    border-radius:50%;
+}
+
+/* Mobile Responsive */
+
+@media(max-width:600px){
+
+    td{
+        padding:15px;
+        font-size:16px;
+    }
+
+    th{
+        padding:10px;
+        font-size:14px;
+    }
+
+    .calendar{
+        padding:15px;
+    }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="calendar">
+<h2>Select the Date</h2>
+
+<div class="controls">
+<select id="month"></select>
+<select id="year"></select>
+</div>
+
+<table>
+<thead>
+<tr>
+<th>Sun</th>
+<th>Mon</th>
+<th>Tue</th>
+<th>Wed</th>
+<th>Thu</th>
+<th>Fri</th>
+<th>Sat</th>
+</tr>
+</thead>
+<tbody id="calendar-body"></tbody>
+</table>
+</div>
+
+<script>
+
+const monthSelect = document.getElementById("month");
+const yearSelect = document.getElementById("year");
+const calendarBody = document.getElementById("calendar-body");
+
+const months = [
+"January","February","March","April","May","June",
+"July","August","September","October","November","December"
+];
+
+months.forEach((m,i)=>{
+    let option=document.createElement("option");
+    option.value=i;
+    option.text=m;
+    monthSelect.add(option);
+});
+
+for(let y=2000;y<=2040;y++){
+    let option=document.createElement("option");
+    option.value=y;
+    option.text=y;
+    yearSelect.add(option);
+}
+
+const today = new Date();
+monthSelect.value = today.getMonth();
+yearSelect.value = today.getFullYear();
+
+function generateCalendar(month, year){
+
+    calendarBody.innerHTML="";
+    let firstDay = new Date(year, month).getDay();
+    let daysInMonth = new Date(year, month+1, 0).getDate();
+
+    let date=1;
+
+    for(let i=0;i<6;i++){
+        let row=document.createElement("tr");
+
+        for(let j=0;j<7;j++){
+            let cell=document.createElement("td");
+
+            if(i===0 && j<firstDay){
+                cell.innerHTML="";
+            }
+            else if(date>daysInMonth){
+                break;
+            }
+            else{
+                cell.innerHTML=date;
+
+                if(date===today.getDate() && year===today.getFullYear() && month===today.getMonth()){
+                    cell.classList.add("today");
+                }
+
+                cell.onclick=()=>{
+                    window.location.href="index.html";
+                };
+
+                date++;
+            }
+
+            row.appendChild(cell);
+        }
+
+        calendarBody.appendChild(row);
+    }
+}
+
+monthSelect.onchange=()=>generateCalendar(parseInt(monthSelect.value),parseInt(yearSelect.value));
+yearSelect.onchange=()=>generateCalendar(parseInt(monthSelect.value),parseInt(yearSelect.value));
+
+generateCalendar(today.getMonth(), today.getFullYear());
+
+</script>
+
+</body>
+</html>
